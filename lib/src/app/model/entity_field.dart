@@ -1,3 +1,18 @@
+enum EntityFieldType {
+  text('text'),
+  number('number'),
+  bool('bool');
+
+  const EntityFieldType(this.id);
+
+  static List<EntityFieldType> get list => [text, number, bool];
+
+  static EntityFieldType fromId(String id) =>
+      EntityFieldType.values.firstWhere((element) => element.id == id);
+
+  final String id;
+}
+
 class EntityField {
   final String label;
   final String reference;
