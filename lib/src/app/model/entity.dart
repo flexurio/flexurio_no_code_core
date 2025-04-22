@@ -1,21 +1,58 @@
-import 'package:flexurio_no_code_core/src/app/model/entity_field.dart';
+import 'dart:ui';
 
-class Entity {
+import 'package:flexurio_no_code_core/src/app/model/entity_field.dart';
+import 'package:hive_ce/hive.dart';
+
+class Entity extends HiveObject {
   final String id;
   final String label;
   final String description;
   final List<EntityField> fields;
+  var _position = EntityPosition.zero();
 
   Entity({
     required this.id,
     required this.label,
-    required this.description,
+    this.description = '',
     required this.fields,
-  });
+    EntityPosition? position,
+  }) : _position = position ?? EntityPosition.zero();
+
+  EntityPosition get position => _position;
+
+  void setPosition(double x, double y) {
+    _position = EntityPosition(x: x, y: y);
+  }
 
   EntityField? getField(String reference) {
     final field = fields.where((e) => e.reference == reference);
     if (field.isEmpty) return null;
     return field.first;
   }
+
+  Entity copyWith({
+    String? label,
+    String? description,
+    List<EntityField>? fields,
+    EntityPosition? position,
+  }) {
+    return Entity(
+      id: id,
+      label: label ?? this.label,
+      description: description ?? this.description,
+      fields: fields ?? this.fields,
+      position: position ?? _position,
+    );
+  }
+}
+
+class EntityPosition extends HiveObject {
+  final double x;
+  final double y;
+
+  EntityPosition({required this.x, required this.y});
+
+  Offset toOffset() => Offset(x, y);
+
+  factory EntityPosition.zero() => EntityPosition(x: 0, y: 0);
 }

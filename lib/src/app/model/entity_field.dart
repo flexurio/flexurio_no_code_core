@@ -1,3 +1,5 @@
+import 'package:hive_ce/hive.dart';
+
 enum EntityFieldType {
   text('text'),
   number('number'),
@@ -13,7 +15,7 @@ enum EntityFieldType {
   final String id;
 }
 
-class EntityField {
+class EntityField extends HiveObject {
   final String label;
   final String reference;
   final String type;
@@ -154,7 +156,7 @@ class EntityField {
   }
 }
 
-class FieldOptions {
+class FieldOptions extends HiveObject {
   final String source;
   final String labelField;
   final String valueField;
