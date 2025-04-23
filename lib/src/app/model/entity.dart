@@ -56,3 +56,20 @@ class EntityPosition extends HiveObject {
 
   factory EntityPosition.zero() => EntityPosition(x: 0, y: 0);
 }
+
+extension EntitiesExtenstion on List<Entity> {
+  Entity? findById(String id) {
+    for (var entity in this) {
+      if (entity.id == id) return entity;
+    }
+    return null;
+  }
+
+  int findIndexField(String entityId, String reference) {
+    final entity = findById(entityId);
+    if (entity != null) {
+      return entity.fields.findIndex(reference);
+    }
+    return -1;
+  }
+}
