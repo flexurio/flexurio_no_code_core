@@ -8,20 +8,20 @@ class Entity extends HiveObject {
   final String label;
   final String description;
   final List<EntityField> fields;
-  var _position = EntityPosition.zero();
+  var _position = CanvasPosition.zero();
 
   Entity({
     required this.id,
     required this.label,
     this.description = '',
     required this.fields,
-    EntityPosition? position,
-  }) : _position = position ?? EntityPosition.zero();
+    CanvasPosition? position,
+  }) : _position = position ?? CanvasPosition.zero();
 
-  EntityPosition get position => _position;
+  CanvasPosition get position => _position;
 
   void setPosition(double x, double y) {
-    _position = EntityPosition(x: x, y: y);
+    _position = CanvasPosition(x: x, y: y);
   }
 
   EntityField? getField(String reference) {
@@ -34,7 +34,7 @@ class Entity extends HiveObject {
     String? label,
     String? description,
     List<EntityField>? fields,
-    EntityPosition? position,
+    CanvasPosition? position,
   }) {
     return Entity(
       id: id,
@@ -46,15 +46,15 @@ class Entity extends HiveObject {
   }
 }
 
-class EntityPosition extends HiveObject {
+class CanvasPosition extends HiveObject {
   final double x;
   final double y;
 
-  EntityPosition({required this.x, required this.y});
+  CanvasPosition({required this.x, required this.y});
 
   Offset toOffset() => Offset(x, y);
 
-  factory EntityPosition.zero() => EntityPosition(x: 0, y: 0);
+  factory CanvasPosition.zero() => CanvasPosition(x: 0, y: 0);
 }
 
 extension EntitiesExtenstion on List<Entity> {
