@@ -35,9 +35,10 @@ class Entity extends HiveObject {
     String? description,
     List<EntityField>? fields,
     CanvasPosition? position,
+    String? id,
   }) {
     return Entity(
-      id: id,
+      id: id ?? this.id,
       label: label ?? this.label,
       description: description ?? this.description,
       fields: fields ?? this.fields,
