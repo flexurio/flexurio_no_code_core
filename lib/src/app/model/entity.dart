@@ -45,6 +45,14 @@ class Entity extends HiveObject {
       position: position ?? _position,
     );
   }
+
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'label': label,
+    'description': description,
+    'fields': fields.map((e) => e.toJson()).toList(),
+    'position': position.toJson(),
+  };
 }
 
 class CanvasPosition extends HiveObject {
@@ -56,6 +64,8 @@ class CanvasPosition extends HiveObject {
   Offset toOffset() => Offset(x, y);
 
   factory CanvasPosition.zero() => CanvasPosition(x: 0, y: 0);
+
+  Map<String, dynamic> toJson() => {'x': x, 'y': y};
 }
 
 extension EntitiesExtenstion on List<Entity> {
